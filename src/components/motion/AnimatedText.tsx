@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useInView } from "../../hooks/useInView";
 import { useNarrowViewport, useReducedMotion } from "../../hooks/useReducedMotion";
@@ -19,9 +19,10 @@ function Word({ word, range, progress }: WordProps) {
   return <motion.span style={{ opacity, display: "inline-block" }}>{word}</motion.span>;
 }
 
+// Spaces are rendered *between* the word spans: an inline-block span trims its
+// own trailing space, which glued the whole paragraph together.
 function splitWords(text: string): string[] {
-  const raw = text.split(" ");
-  return raw.map((word, index) => (index === raw.length - 1 ? word : `${word} `));
+  return text.split(" ");
 }
 
 /**
@@ -67,7 +68,11 @@ function AnimatedTextScrollLinked({ text, className }: AnimatedTextProps) {
         {words.map((word, index) => {
           const start = index / words.length;
           const end = start + 1 / words.length;
-          return <Word key={`${word}-${index}`} word={word} range={[start, end]} progress={scrollYProgress} />;
+          return (
+            <Fragment key={`${word}-${index}`}>
+              <Word word={word} range={[start, end]} progress={scrollYProgress} />{" "}
+            </Fragment>
+          );
         })}
       </span>
     </p>
@@ -93,13 +98,14 @@ function AnimatedTextTriggered({ text, className }: AnimatedTextProps) {
     <p className={className} ref={ref} aria-label={text}>
       <span aria-hidden="true">
         {words.map((word, index) => (
-          <span
-            key={`${word}-${index}`}
-            className={`animated-word${inView ? " is-visible" : ""}`}
-            style={{ transitionDelay: `${Math.min(index, 24) * 18}ms` }}
-          >
-            {word}
-          </span>
+          <Fragment key={`${word}-${index}`}>
+            <span
+              className={`animated-word${inView ? " is-visible" : ""}`}
+              style={{ transitionDelay: `${Math.min(index, 24) * 18}ms` }}
+            >
+              {word}
+            </span>{" "}
+          </Fragment>
         ))}
       </span>
     </p>

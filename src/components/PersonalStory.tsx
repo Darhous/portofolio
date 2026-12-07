@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Code2, Compass, Scale, ShieldCheck } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
 import { personalStory } from "../data/personalStory";
 import { uiCopy } from "../data/content";
@@ -16,11 +17,23 @@ const PILLAR_LABEL: Record<string, Record<Locale, string>> = {
   execution: { en: "Execution", ar: "التنفيذ" },
 };
 
+const PILLAR_ICON = { evidence: Scale, discipline: ShieldCheck, strategy: Compass, execution: Code2 };
+
+function PillarIcon({ pillar }: { pillar: keyof typeof PILLAR_ICON }) {
+  const Icon = PILLAR_ICON[pillar];
+  return (
+    <span className="story-icon" aria-hidden="true">
+      <Icon size={30} strokeWidth={1.5} />
+    </span>
+  );
+}
+
 function StoryStatic({ locale }: { locale: Locale }) {
   return (
     <ol className="story-static">
       {personalStory.map((stage) => (
         <li key={stage.year} className="story-static__item" data-pillar={stage.pillar}>
+          <PillarIcon pillar={stage.pillar} />
           <span className="story-static__year">{stage.year}</span>
           <h3>{stage.title[locale]}</h3>
           <p className="story-static__org">{stage.org[locale]}</p>
@@ -95,6 +108,7 @@ export function PersonalStory({ locale }: PersonalStoryProps) {
                 data-pillar={stage.pillar}
                 aria-hidden={index === active ? undefined : true}
               >
+                <PillarIcon pillar={stage.pillar} />
                 <span className="story-stage__pillar">{PILLAR_LABEL[stage.pillar][locale]}</span>
                 <span className="story-stage__year">{stage.year}</span>
                 <h3>{stage.title[locale]}</h3>

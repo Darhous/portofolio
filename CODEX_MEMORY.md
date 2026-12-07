@@ -702,3 +702,12 @@ link-through works.
   Layout only: the scroll reveal and all motion are unchanged.
 - Replay-intro button moved to the bottom on desktop (it covered the
   language toggle).
+
+## 2026-12-07 Update, Part 3 (visual pass 2)
+
+- Projects with a public live site now show a real mobile screenshot inside a phone frame. Capture with `npm i --no-save playwright-core && node scripts/capture-screens.mjs [slug...]` into `scripts/screens/`, then `python scripts/generate-covers.py <slug...>`, and add the slug to `SCREEN_COVERS` in `src/data/projectImages.ts`.
+- Private/client systems keep monogram covers.
+- Pill radius for controls and tags, 20px for panels, large coloured stat numbers, new AD header mark, tinted bands between sections, icons on story stages. No animation timing changed.
+- Added the missing `--identity-evidence` / `--identity-execution` tokens.
+- Fixed `AnimatedText` gluing words together on desktop (spaces now sit between the inline-block spans).
+- Project count in prose is now "forty-plus".

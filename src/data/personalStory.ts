@@ -77,10 +77,10 @@ export const personalStory: StoryStage[] = [
     year: "2025",
     pillar: "execution",
     title: { en: "Senior Liaison & Officer Who Builds", ar: "ضابط أول اتصال — وضابط يبني" },
-    org: { en: "Ministry of Interior · 30+ shipped projects off duty", ar: "وزارة الداخلية · أكثر من 30 مشروعًا خارج أوقات العمل" },
+    org: { en: "Ministry of Interior · 40+ shipped projects off duty", ar: "وزارة الداخلية · أكثر من 40 مشروعًا خارج أوقات العمل" },
     summary: {
-      en: "Primary coordination focal point for the Ministry, while independently designing and shipping thirty-plus software projects — legal-tech, automation, learning systems, and applied security engineering.",
-      ar: "نقطة التنسيق الرئيسية للوزارة، مع تصميم وإطلاق أكثر من ثلاثين مشروعًا برمجيًا بشكل مستقل — تقنية قانونية، وأتمتة، وأنظمة تعليمية، وهندسة أمنية تطبيقية.",
+      en: "Primary coordination focal point for the Ministry, while independently designing and shipping forty-plus software projects — legal-tech, automation, learning systems, and applied security engineering.",
+      ar: "نقطة التنسيق الرئيسية للوزارة، مع تصميم وإطلاق أكثر من أربعين مشروعًا برمجيًا بشكل مستقل — تقنية قانونية، وأتمتة، وأنظمة تعليمية، وهندسة أمنية تطبيقية.",
     },
     lesson: {
       en: "Execution is where the other three disciplines get tested: a system that isn't shipped, secured, and maintained hasn't proven anything yet.",

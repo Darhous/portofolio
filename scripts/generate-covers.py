@@ -28,6 +28,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "projects"
 FONTS = ROOT / "node_modules" / "@fontsource"
+SCREENS = ROOT / "scripts" / "screens"  # written by capture-screens.mjs
 WIDTH, HEIGHT = 1200, 1500
 
 BROWSERS = [
@@ -94,6 +95,12 @@ def page(project: dict, accent: str) -> str:
     tech = "".join(f"<span>{e(t)}</span>" for t in project["tech"][:4])
     name = project["name"]
     size = 96 if len(name) <= 22 else 80 if len(name) <= 30 else 66
+    screen = SCREENS / f"{project['slug']}.png"
+    if screen.exists():
+        art = f'<div class="stage"><div class="phone"><img src="{screen.as_uri()}"></div></div>'
+        size = min(size, 62)
+    else:
+        art = f'<div class="mono">{e(monogram(name))}</div>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face {{ font-family: Fraunces; font-weight: 600; src: url({font('fraunces', 600)}); }}
 @font-face {{ font-family: Fraunces; font-weight: 700; src: url({font('fraunces', 700)}); }}
@@ -134,6 +141,13 @@ body::before {{
   color: transparent; -webkit-text-stroke: 3px color-mix(in srgb, {accent} 78%, #ffffff);
   text-shadow: 0 0 80px color-mix(in srgb, {accent} 35%, transparent);
 }}
+.stage {{ flex: 1; display: grid; place-items: center; min-height: 0; }}
+.phone {{
+  width: 462px; height: 990px; padding: 13px; border-radius: 70px; background: #050505;
+  border: 3px solid rgba(255,255,255,0.28);
+  box-shadow: 0 40px 90px rgba(0,0,0,0.6), 0 0 120px color-mix(in srgb, {accent} 45%, transparent);
+}}
+.phone img {{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 55px; }}
 .rule {{ width: 96px; height: 4px; border-radius: 2px; background: {accent}; margin-bottom: 30px; box-shadow: 0 0 24px {accent}; }}
 h1 {{ font-family: Fraunces, serif; font-weight: 700; font-size: {size}px; line-height: 1.04; letter-spacing: -0.01em;
   background: linear-gradient(180deg, #ffffff 0%, #bbccd7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }}
@@ -143,7 +157,7 @@ h1 {{ font-family: Fraunces, serif; font-weight: 700; font-size: {size}px; line-
 </style></head><body><div class="card">
   <div class="top"><span class="pill">{e(project['category'])}</span>
     <span class="meta"><b>{e(project['status'])}</b> &nbsp;·&nbsp; {e(project['year'])}</span></div>
-  <div class="mono">{e(monogram(name))}</div>
+  {art}
   <div class="rule"></div>
   <h1>{e(name)}</h1>
   <div class="tech">{tech}</div>

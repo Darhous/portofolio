@@ -48,8 +48,8 @@ export const operatingSystem: Pillar[] = [
     key: "execution",
     title: { en: "Execution", ar: "التنفيذ" },
     body: {
-      en: "Thirty-plus shipped projects — the point where the other three disciplines get tested against a real interface, database, deployment pipeline, and user.",
-      ar: "أكثر من ثلاثين مشروعًا تم إطلاقه فعليًا — النقطة التي تُختبر فيها المبادئ الثلاثة الأخرى أمام واجهة حقيقية وقاعدة بيانات ومسار نشر ومستخدم فعلي.",
+      en: "Forty-plus shipped projects — the point where the other three disciplines get tested against a real interface, database, deployment pipeline, and user.",
+      ar: "أكثر من أربعين مشروعًا تم إطلاقه فعليًا — النقطة التي تُختبر فيها المبادئ الثلاثة الأخرى أمام واجهة حقيقية وقاعدة بيانات ومسار نشر ومستخدم فعلي.",
     },
     linkLabel: { en: "See the shipped stack", ar: "عرض الأدوات المستخدمة فعليًا" },
     linkHref: "#stack",

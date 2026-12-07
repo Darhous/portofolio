@@ -3825,3 +3825,171 @@ p {
     transform-origin: 50% 18%;
   }
 }
+
+/* ---- Visual pass 2 ------------------------------------------------------------------------ */
+
+/* Screenshot covers: show the phone as it is, no monogram zoom. */
+.feature-list > .feature-row .feature-row__visual img[src$="screen"],
+.feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__visual img[src$="screen"] {
+  transform: none;
+  object-position: center 30%;
+}
+
+.marquee-tile img[src$="screen"] {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-position: center 28%;
+}
+
+/* One shape language: pills for controls and tags, soft corners for panels. */
+.tag-cloud span,
+.tag-cloud a,
+.feature-row__meta span,
+.project-card__meta span,
+.archive-filters button,
+.archive-toggles button,
+.secondary-action,
+.footer-action,
+.language-toggle,
+.intro-replay,
+.intro-skip,
+.social-link {
+  border-radius: var(--radius-pill);
+}
+
+.operating-system__pillar,
+.evidence-numbers__item .stat-chip,
+.archive-search input,
+.archive-sort select,
+.contact-method {
+  border-radius: 20px;
+}
+
+/* Header: a real mark and quieter controls. */
+.brand {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  background: var(--gradient-cta);
+  font-size: 1rem;
+}
+
+.icon-button,
+.theme-toggle,
+.hamburger,
+.language-toggle {
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  background: var(--hover-fill);
+}
+
+/* Key numbers: the number is the headline. */
+.evidence-numbers__item .stat-chip {
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 22px;
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%);
+}
+
+.evidence-numbers__item .stat-chip strong {
+  color: color-mix(in srgb, var(--accent) 65%, var(--ink));
+  font-size: clamp(3rem, 5.4vw, 4.6rem);
+  line-height: 1;
+}
+
+.evidence-numbers__item .stat-chip__ring {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 640px) {
+  .evidence-numbers__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .evidence-numbers__item .stat-chip {
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .evidence-numbers__item .stat-chip strong {
+    font-size: 2.7rem;
+  }
+}
+
+/* Section rhythm: full-width tinted bands between the plain black sections. */
+.page-section.operating-system,
+.page-section.marquee-intro,
+.page-section.cv-section {
+  --band: color-mix(in srgb, var(--identity-officer) 11%, var(--night));
+  border-top-color: transparent;
+  background: var(--band);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+}
+
+.page-section.marquee-intro {
+  --band: color-mix(in srgb, var(--identity-builder) 12%, var(--night));
+}
+
+.marquee-intro .section-header {
+  justify-items: center;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.marquee-intro .section-header h2 {
+  max-width: 14ch;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+}
+
+/* Story stages: a symbol and a soft wash in the stage color. */
+.story-icon {
+  display: inline-grid;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 16px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--stage-color) 50%, transparent);
+  border-radius: 20px;
+  color: color-mix(in srgb, var(--stage-color) 70%, var(--ink));
+  background: color-mix(in srgb, var(--stage-color) 16%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--stage-color) 35%, transparent);
+  align-self: flex-start;
+  justify-self: start;
+}
+
+.story-stage .story-icon + .story-stage__pillar {
+  margin-inline-start: 14px;
+}
+
+/* EvidenceNumbers asks for these two pillar colors, which had no token. */
+:root {
+  --identity-evidence: var(--identity-officer);
+  --identity-execution: var(--identity-builder);
+}
+
+/* Bring the phone closer in the small frames. */
+.stack-card__visual img[src$="screen"],
+.feature-list > .feature-row .feature-row__visual img[src$="screen"],
+.feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__visual img[src$="screen"] {
+  transform: scale(1.3);
+  transform-origin: 50% 32%;
+}
+
+.marquee-tile img[src$="screen"] {
+  transform: scale(1.7);
+  transform-origin: 50% 32%;
+}
+
+/* Screenshot tiles: lift the scrim above the image so the name stays readable. */
+.marquee-tile:has(img[src$="screen"])::before {
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0) 30%, rgba(12, 12, 12, 0.94) 68%);
+}
