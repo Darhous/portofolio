@@ -87,4 +87,18 @@ export const personalStory: StoryStage[] = [
       ar: "التنفيذ هو الاختبار الحقيقي للمبادئ الثلاثة الأخرى: النظام الذي لم يُطلق ولم يُؤمَّن ولم تُجرَ صيانته لم يُثبت شيئًا بعد.",
     },
   },
+  {
+    year: "2026",
+    pillar: "evidence",
+    title: { en: "Diploma in Public Law — Grade: Excellent", ar: "دبلوم القانون العام — بتقدير امتياز" },
+    org: { en: "South Valley University", ar: "جامعة جنوب الوادي" },
+    summary: {
+      en: "Thesis: Employing Artificial Intelligence Applications in Combating Crime — A Public Law Study.",
+      ar: "الرسالة: توظيف تطبيقات الذكاء الاصطناعي في مكافحة الجرائم — دراسة في ضوء القانون العام.",
+    },
+    lesson: {
+      en: "The thesis brought the two tracks together: studying artificial intelligence with the questions of law and the needs of investigation in view.",
+      ar: "جمعت الرسالة بين المسارين: دراسة الذكاء الاصطناعي من زاوية أسئلة القانون واحتياجات التحقيق.",
+    },
+  },
 ];

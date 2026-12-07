@@ -183,6 +183,14 @@ export const education = [
     },
     period: "2026",
   },
+  {
+    school: "South Valley University",
+    credential: {
+      en: "Diploma in Public Law, Grade: Excellent (Thesis: Employing Artificial Intelligence Applications in Combating Crime — A Public Law Study)",
+      ar: "دبلوم القانون العام بتقدير امتياز (رسالة: توظيف تطبيقات الذكاء الاصطناعي في مكافحة الجرائم — دراسة في ضوء القانون العام)",
+    },
+    period: "2026",
+  },
 ] as const;
 
 export type CertificationGroup = {
