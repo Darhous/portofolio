@@ -31,6 +31,7 @@ const BUILDER_CATEGORIES: ProjectCategory[] = [
   "IoT",
   "Web",
   "Data",
+  "Enterprise",
 ];
 
 export const categoryAccents: Record<ProjectCategory, string> = {} as Record<ProjectCategory, string>;

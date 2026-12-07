@@ -19,7 +19,8 @@ export type ProjectCategory =
   | "AI Tools"
   | "Data"
   | "Hospitality"
-  | "Mobile";
+  | "Mobile"
+  | "Enterprise";
 
 export type ProjectStatus = "Live" | "Public" | "Prototype" | "Private" | "Foundation" | "Early";
 
@@ -171,6 +172,82 @@ export const projects: Project[] = [
       lessons: {
         en: "Legal-domain AI tooling needs enforced structure, not prompting alone — validators and checklists close the gap between fluent output and trustworthy output.",
         ar: "أدوات الذكاء الاصطناعي في المجال القانوني تحتاج إلى هيكل مفروض وليس مجرد صياغة أوامر جيدة — مدققات وقوائم التحقق هي ما يسد الفجوة بين مخرج سلس ومخرج موثوق.",
+      },
+    },
+  },
+  {
+    id: "trado-erp",
+    slug: "trado-erp",
+    name: "TRADO ERP",
+    category: "Enterprise",
+    status: "Private",
+    source: "GitHub README",
+    year: "2026",
+    featured: true,
+    private: true,
+    role: {
+      en: "Sole architect and developer — product design, data model, finance engine, infrastructure, and operations.",
+      ar: "المعماري والمطور الوحيد — تصميم المنتج ونموذج البيانات ومحرك المالية والبنية التحتية والتشغيل.",
+    },
+    description: {
+      en: "An enterprise logistics, trading, and business-management platform for an Egypt ⇄ UAE air-shipping and mobile-phone trading business: public website, staff workspace, and unified double-entry finance in one modular monolith.",
+      ar: "منصة مؤسسية لإدارة اللوجستيات والتجارة والأعمال لنشاط شحن جوي وتجارة هواتف بين مصر والإمارات: موقع عام ومساحة عمل للموظفين ونظام مالي موحد بالقيد المزدوج داخل Modular Monolith واحد.",
+    },
+    impact: {
+      en: "Running in production on a self-hosted VPS with Docker, scheduled encrypted off-site backups, health checks, and a documented decision log of 70+ architecture decisions.",
+      ar: "يعمل إنتاجيًا على خادم VPS مستضاف ذاتيًا عبر Docker، مع نسخ احتياطية مشفرة مجدولة خارج الموقع وفحوص صحة وسجل موثق لأكثر من 70 قرارًا معماريًا.",
+    },
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Docker", "Vitest", "GitHub Actions"],
+    caseStudy: {
+      context: {
+        en: "The business ran shipping, trading, collections, and finance across a legacy system and manual records, with no single source of truth between Cairo and Dubai.",
+        ar: "كان النشاط يدير الشحن والتجارة والتحصيل والمالية عبر نظام قديم وسجلات يدوية، دون مصدر حقيقة واحد بين القاهرة ودبي.",
+      },
+      problem: {
+        en: "Replace a fragmented legacy workflow with one platform that staff can trust for shipments, inventory, traders, statements, and accounting — without losing a single historical record.",
+        ar: "استبدال مسار عمل قديم ومجزأ بمنصة واحدة يثق بها الموظفون في الشحنات والمخزون والتجار وكشوف الحساب والمحاسبة، دون فقدان أي سجل تاريخي.",
+      },
+      constraints: {
+        en: "Real financial data that must never leak into the repository, a live business that cannot stop during migration, and a single-server budget.",
+        ar: "بيانات مالية حقيقية يجب ألا تتسرب إلى المستودع أبدًا، ونشاط قائم لا يمكن إيقافه أثناء الترحيل، وميزانية خادم واحد.",
+      },
+      approach: {
+        en: "A modular monolith on Next.js App Router and Supabase (Postgres 17, Auth, Storage), with row-level security, numbered business rules, a page-by-page parity matrix against the legacy system, and Docker Compose infrastructure with staging on demand.",
+        ar: "Modular Monolith مبني على Next.js App Router وSupabase (Postgres 17 والمصادقة والتخزين)، مع أمان على مستوى الصفوف وقواعد أعمال مرقمة ومصفوفة تكافؤ صفحة بصفحة مع النظام القديم، وبنية Docker Compose مع بيئة تجريبية عند الطلب.",
+      },
+      features: {
+        en: [
+          "Unified double-entry finance across shipping, trading, and collections.",
+          "Trading hub, inventory lots with sell-from-stock, traders, and printable statements.",
+          "Continuous history that merges legacy records with new transactions.",
+          "Role-based access control with Postgres row-level security.",
+          "Pre-commit guard that blocks real data and secrets from ever being committed.",
+        ],
+        ar: [
+          "نظام مالي موحد بالقيد المزدوج يغطي الشحن والتجارة والتحصيل.",
+          "مركز تجارة ودفعات مخزون مع البيع من المخزون والتجار وكشوف حساب قابلة للطباعة.",
+          "تاريخ متصل يدمج سجلات النظام القديم مع المعاملات الجديدة.",
+          "صلاحيات قائمة على الأدوار مع أمان Postgres على مستوى الصفوف.",
+          "حارس قبل كل Commit يمنع إدخال البيانات الحقيقية أو الأسرار إلى المستودع.",
+        ],
+      },
+      results: {
+        en: [
+          "Live in production with verified reconciliation: all-time figures match the legacy system's own totals.",
+          "Automated six-hourly backups with local and cloud copies and checksum-verified off-site pulls.",
+        ],
+        ar: [
+          "يعمل إنتاجيًا مع مطابقة محاسبية موثقة: أرقام كل الفترات تساوي إجماليات النظام القديم نفسه.",
+          "نسخ احتياطية آلية كل ست ساعات بنسخ محلية وسحابية وسحب خارجي يتم التحقق منه بالـChecksum.",
+        ],
+      },
+      currentStatus: {
+        en: "Private client system in active production use. Source code and business data stay private.",
+        ar: "نظام خاص لعميل قيد الاستخدام الإنتاجي الفعلي. الكود وبيانات النشاط تظل خاصة.",
+      },
+      lessons: {
+        en: "In finance software, migration is the product: the platform only earns trust once every old number reconciles.",
+        ar: "في البرمجيات المالية، الترحيل هو المنتج نفسه: لا تكسب المنصة الثقة إلا عندما يتطابق كل رقم قديم.",
       },
     },
   },
@@ -331,6 +408,162 @@ export const projects: Project[] = [
       currentStatus: {
         en: "Live and publicly deployed.",
         ar: "حي ومنشور للعامة.",
+      },
+    },
+  },
+  {
+    id: "darhous-smart-archive",
+    slug: "darhous-smart-archive",
+    name: "Darhous Smart Archive",
+    category: "Data",
+    status: "Public",
+    source: "GitHub README",
+    year: "2026",
+    featured: true,
+    role: {
+      en: "Sole architect and developer — master documentation, modular architecture, and implementation.",
+      ar: "المعماري والمطور الوحيد — الوثيقة المرجعية والمعمارية المعيارية والتنفيذ.",
+    },
+    description: {
+      en: "A Windows desktop electronic-archiving system built to manage, index, and search up to one million documents, with plugins, scanner/OCR, automation, backup, and optional AI.",
+      ar: "برنامج أرشفة إلكترونية لسطح مكتب Windows مصمم لإدارة وفهرسة والبحث في ما يصل إلى مليون مستند، مع نظام إضافات وماسح ضوئي وOCR وأتمتة ونسخ احتياطي وذكاء اصطناعي اختياري.",
+    },
+    impact: {
+      en: "A native .NET 10 / WPF codebase with SQLite FTS5 full-text search, isolated worker processes, an official plugin SDK, tests, and a Velopack installer.",
+      ar: "قاعدة كود أصلية على .NET 10 وWPF مع بحث نصي كامل عبر SQLite FTS5 وعمليات عاملة معزولة وSDK رسمي للإضافات واختبارات ومثبّت Velopack.",
+    },
+    tech: ["C#", ".NET 10", "WPF", "SQLite FTS5", "OCR", "Velopack"],
+    repo: "https://github.com/Darhous/archive",
+    caseStudy: {
+      problem: {
+        en: "Paper-heavy offices need to find any document in seconds, but most archiving tools are either cloud-only, slow at scale, or impossible to extend.",
+        ar: "تحتاج المكاتب كثيفة الورق إلى العثور على أي مستند خلال ثوانٍ، لكن معظم أدوات الأرشفة إما سحابية فقط أو بطيئة عند الحجم الكبير أو غير قابلة للتوسعة.",
+      },
+      approach: {
+        en: "An offline-first desktop architecture: a core plus business modules, external isolated workers for scanning, OCR, and indexing, and official plugins built on the same SDK that third parties would use.",
+        ar: "معمارية سطح مكتب تعمل دون اتصال أولًا: نواة مع وحدات أعمال، وعمليات خارجية معزولة للمسح الضوئي وOCR والفهرسة، وإضافات رسمية مبنية على نفس SDK المتاح للمطورين الخارجيين.",
+      },
+      features: {
+        en: [
+          "Full-text search over up to one million documents with SQLite FTS5.",
+          "Scanner and OCR pipeline running in isolated worker processes.",
+          "Plugin SDK with official plugins built on the same contract.",
+          "Automation rules, scheduled backup, and optional AI assistance.",
+        ],
+        ar: [
+          "بحث نصي كامل في ما يصل إلى مليون مستند عبر SQLite FTS5.",
+          "مسار مسح ضوئي وOCR يعمل في عمليات عاملة معزولة.",
+          "SDK للإضافات مع إضافات رسمية مبنية على نفس العقد.",
+          "قواعد أتمتة ونسخ احتياطي مجدول ومساعدة اختيارية بالذكاء الاصطناعي.",
+        ],
+      },
+      currentStatus: {
+        en: "Public repository under active development, tracked against a full master documentation and execution plan.",
+        ar: "مستودع عام قيد التطوير الفعلي، ويتم تتبعه وفق وثيقة مرجعية كاملة وخطة تنفيذ.",
+      },
+    },
+  },
+  {
+    id: "al-asdeqaa-erp",
+    slug: "al-asdeqaa-erp",
+    name: "AL ASDEQAA ERP",
+    category: "Enterprise",
+    status: "Private",
+    source: "GitHub README",
+    year: "2026",
+    featured: true,
+    private: true,
+    role: {
+      en: "Sole architect and developer — requirements, database design, permissions, and implementation.",
+      ar: "المعماري والمطور الوحيد — المتطلبات وتصميم قاعدة البيانات والصلاحيات والتنفيذ.",
+    },
+    description: {
+      en: "An Arabic-only, RTL business ERP for managing devices, purchasing, shipping, custody, sales, and finance for a trading company.",
+      ar: "نظام ERP عربي بالكامل وباتجاه RTL لإدارة الأجهزة والمشتريات والشحن والعهدة والمبيعات والمالية لشركة تجارية.",
+    },
+    impact: {
+      en: "Documented end to end — architecture, ERD, permissions matrix with RLS, workflows, API contracts, accounting policies, recovery, and acceptance scenarios — with Playwright and Vitest coverage on critical paths.",
+      ar: "موثق بالكامل — المعمارية وERD ومصفوفة الصلاحيات مع RLS ومسارات العمل وعقود API والسياسات المحاسبية والاستعادة وسيناريوهات القبول — مع اختبارات Playwright وVitest للمسارات الحرجة.",
+    },
+    tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright", "Vitest"],
+    caseStudy: {
+      problem: {
+        en: "Devices move through purchase, shipping, custody, and sale across several people, and every handoff is a place where stock and money can silently go missing.",
+        ar: "تنتقل الأجهزة عبر الشراء والشحن والعهدة والبيع بين عدة أشخاص، وكل عملية تسليم هي نقطة يمكن أن يختفي فيها المخزون أو المال دون أن يلاحظ أحد.",
+      },
+      approach: {
+        en: "Model every device state and custody transfer explicitly in Postgres, enforce who can see and change what with row-level security, and verify each phase against written acceptance scenarios before moving on.",
+        ar: "نمذجة كل حالة للجهاز وكل نقل للعهدة صراحة في Postgres، وفرض من يرى ماذا ومن يعدّل ماذا عبر أمان مستوى الصفوف، والتحقق من كل مرحلة مقابل سيناريوهات قبول مكتوبة قبل الانتقال للتالية.",
+      },
+      features: {
+        en: [
+          "Device lifecycle and custody tracking with exceptions handling.",
+          "Purchasing, shipping, sales, and finance modules in one system.",
+          "Arabic-only interface (ar-EG, RTL) built phone-first.",
+          "Permissions matrix enforced at the database layer.",
+        ],
+        ar: [
+          "تتبع دورة حياة الجهاز والعهدة مع معالجة الاستثناءات.",
+          "وحدات المشتريات والشحن والمبيعات والمالية في نظام واحد.",
+          "واجهة عربية بالكامل (ar-EG وRTL) مصممة للهاتف أولًا.",
+          "مصفوفة صلاحيات مفروضة على مستوى قاعدة البيانات.",
+        ],
+      },
+      currentStatus: {
+        en: "Private client system. Core phases are merged and under verification ahead of production launch.",
+        ar: "نظام خاص لعميل. المراحل الأساسية مدمجة وقيد التحقق قبل الإطلاق الإنتاجي.",
+      },
+    },
+  },
+  {
+    id: "clubhouse-mod",
+    slug: "clubhouse-mod",
+    name: "Clubhouse mod by Darhous",
+    category: "Automation",
+    status: "Public",
+    source: "GitHub README",
+    year: "2026",
+    featured: true,
+    role: {
+      en: "Sole author — built from real experience moderating live Clubhouse rooms.",
+      ar: "المؤلف الوحيد — مبني من خبرة فعلية في إدارة غرف Clubhouse الحية.",
+    },
+    description: {
+      en: "A free, bilingual control center for running live Clubhouse rooms: live roster, speaking queue, bulk moderation, room chat, reactions, and automation rules that protect the room on their own.",
+      ar: "مركز تحكم مجاني ثنائي اللغة لإدارة غرف Clubhouse الحية: قائمة حضور مباشرة وطابور المتحدثين وإشراف جماعي ودردشة الغرفة والتفاعلات وقواعد أتمتة تحمي الغرفة تلقائيًا.",
+    },
+    impact: {
+      en: "Turns a fast-moving room into one screen: VIP auto-invite, blacklist auto-moderation, speaking-time limits, quiet hours, turn rotation, and deliberate pacing that keeps actions under Clubhouse's anti-spam thresholds.",
+      ar: "يحوّل الغرفة سريعة الحركة إلى شاشة واحدة: دعوة تلقائية لكبار الضيوف وإشراف تلقائي بالقائمة السوداء وحدود لوقت التحدث وساعات هدوء وتدوير للأدوار وتأخير مقصود يبقي الإجراءات تحت حدود الحماية من السبام.",
+    },
+    tech: ["Node.js", "JavaScript", "Server-Sent Events", "HTML", "CSS"],
+    repo: "https://github.com/Darhous/clunhouse-mod",
+    caseStudy: {
+      problem: {
+        en: "Moderating a busy live room from the phone app is a losing battle: the hand-raise queue moves faster than your thumb, there is no single view of the room, and mistakes cannot be undone.",
+        ar: "إدارة غرفة حية مزدحمة من تطبيق الهاتف معركة خاسرة: طابور رفع الأيدي أسرع من يدك، ولا توجد رؤية واحدة للغرفة، والأخطاء لا يمكن التراجع عنها.",
+      },
+      approach: {
+        en: "A local Node.js server with a browser workspace: live room state via polling and Server-Sent Events, one-click commands with dangerous actions separated, and independent on/off automation rules.",
+        ar: "خادم Node.js محلي مع مساحة عمل في المتصفح: حالة الغرفة مباشرة عبر الاستطلاع وServer-Sent Events، وأوامر بنقرة واحدة مع فصل الإجراءات الخطرة، وقواعد أتمتة مستقلة قابلة للتشغيل والإيقاف.",
+      },
+      features: {
+        en: [
+          "Live room dashboard, speaking queue with backup, and bulk stage actions.",
+          "Room chat with per-role automatic welcome messages.",
+          "VIP auto-invite, blacklist with auto-expiry, mic-hog cooldown, and ghost-mic detection.",
+          "Live rooms feed, Houses, direct messages, and a friends-joined watcher.",
+        ],
+        ar: [
+          "لوحة غرفة مباشرة وطابور متحدثين مع نسخة احتياطية وإجراءات جماعية على المنصة.",
+          "دردشة الغرفة مع رسائل ترحيب تلقائية لكل دور.",
+          "دعوة تلقائية لكبار الضيوف وقائمة سوداء بانتهاء تلقائي وفترة تهدئة وكشف الميكروفون الصامت.",
+          "موجز الغرف الحية والـHouses والرسائل المباشرة ومراقب انضمام الأصدقاء.",
+        ],
+      },
+      currentStatus: {
+        en: "Public and free under an MIT + attribution license, with Arabic and English documentation.",
+        ar: "عام ومجاني بترخيص MIT مع الإسناد، ومعه توثيق بالعربية والإنجليزية.",
       },
     },
   },
@@ -1223,6 +1456,220 @@ export const projects: Project[] = [
       "libFuzzer",
       "ClusterFuzzLite",
     ],
+  },
+  {
+    id: "driver-expenses-manager",
+    slug: "driver-expenses-manager",
+    name: "Driver Expenses Manager",
+    category: "Enterprise",
+    status: "Private",
+    source: "GitHub README",
+    year: "2026",
+    featured: false,
+    private: true,
+    role: {
+      en: "Sole developer — product, database, authentication, and deployment.",
+      ar: "المطور الوحيد — المنتج وقاعدة البيانات والمصادقة والنشر.",
+    },
+    description: {
+      en: "A shared-wallet web system between an owner and several drivers: the owner tops up the wallet, drivers log expenses from the wallet or their own money with a receipt photo, and every balance, debt, and monthly report stays in sync.",
+      ar: "نظام ويب لمحفظة مشتركة بين مالك وعدة سائقين: يضيف المالك الرصيد، ويسجل السائقون مصروفاتهم من المحفظة أو من مالهم الشخصي مع صورة إيصال، وتبقى الأرصدة والمديونيات والتقارير الشهرية متزامنة.",
+    },
+    impact: {
+      en: "The database is the single source of truth — even receipt images live in Postgres and are served only through a session-protected route, so no external file storage is needed.",
+      ar: "قاعدة البيانات هي المصدر الوحيد للحقيقة — حتى صور الإيصالات مخزنة داخل Postgres وتُعرض فقط عبر مسار محمي بالجلسة، فلا حاجة لأي خدمة تخزين ملفات خارجية.",
+    },
+    tech: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Tailwind CSS", "Vitest"],
+  },
+  {
+    id: "trading-shipping-ledger",
+    slug: "trading-shipping-ledger",
+    name: "Trading & Shipping Ledger",
+    category: "Enterprise",
+    status: "Private",
+    source: "GitHub metadata",
+    year: "2026",
+    featured: false,
+    private: true,
+    role: {
+      en: "Sole developer.",
+      ar: "المطور الوحيد.",
+    },
+    description: {
+      en: "An Arabic operations ledger for a trading business: shipments, purchases, sales, expenses, trader receipts, settlements, and a treasury, with Excel reporting and historical import.",
+      ar: "دفتر عمليات عربي لنشاط تجاري: الشحنات والمشتريات والمبيعات والمصروفات وتحصيلات التجار والتسويات والخزينة، مع تقارير Excel واستيراد البيانات التاريخية.",
+    },
+    impact: {
+      en: "A lightweight Flask system with audit logging, backup and restore, and per-period reports — the practical, fast-to-ship counterpart to the larger ERP builds.",
+      ar: "نظام Flask خفيف مع سجل تدقيق ونسخ احتياطي واستعادة وتقارير حسب الفترة — النسخة العملية سريعة الإطلاق مقارنة بأنظمة ERP الأكبر.",
+    },
+    tech: ["Python", "Flask", "SQLite", "PostgreSQL", "Excel"],
+  },
+  {
+    id: "asuma-store",
+    slug: "asuma-store",
+    name: "Asuma Store",
+    category: "Commerce",
+    status: "Foundation",
+    source: "GitHub README",
+    year: "2026",
+    featured: false,
+    role: {
+      en: "Sole developer — infrastructure, backend configuration, and storefront.",
+      ar: "المطور الوحيد — البنية التحتية وإعداد الخادم والواجهة.",
+    },
+    description: {
+      en: "A single-brand Egyptian online store on headless Medusa 2 and Next.js 15: EGP pricing, Arabic and English storefront, and cash-on-delivery checkout.",
+      ar: "متجر إلكتروني مصري لعلامة واحدة مبني على Medusa 2 بنمط Headless وNext.js 15: تسعير بالجنيه وواجهة عربية وإنجليزية ودفع عند الاستلام.",
+    },
+    impact: {
+      en: "Production-grade infrastructure delivered through eleven verified gates: Supabase Postgres, Upstash Redis for cache, events, workflows, and locking, and Railway deployment in a pnpm + Turborepo monorepo.",
+      ar: "بنية تحتية بمستوى الإنتاج تم تسليمها عبر إحدى عشرة بوابة تحقق: Supabase Postgres وUpstash Redis للتخزين المؤقت والأحداث وسير العمل والأقفال، ونشر على Railway داخل Monorepo بـpnpm وTurborepo.",
+    },
+    tech: ["Medusa", "Next.js", "TypeScript", "Supabase", "Redis", "Turborepo", "Railway"],
+    repo: "https://github.com/darhous2023/asuma-store",
+  },
+  {
+    id: "aurve-luxury-fragrance-store",
+    slug: "aurve-luxury-fragrance-store",
+    name: "AURVE Luxury Fragrance Store",
+    category: "Commerce",
+    status: "Private",
+    source: "GitHub README",
+    year: "2026",
+    featured: false,
+    private: true,
+    role: {
+      en: "Designer and developer.",
+      ar: "المصمم والمطور.",
+    },
+    description: {
+      en: "A luxury fragrance storefront with shop, product pages, cart with coupons, checkout, accounts, order history and tracking, wishlist with compare mode, concierge contact, and an admin area.",
+      ar: "متجر عطور فاخر يضم المتجر وصفحات المنتجات وسلة بكوبونات خصم والدفع والحسابات وسجل الطلبات وتتبعها والمفضلة مع وضع المقارنة وصفحة تواصل خاصة ولوحة إدارة.",
+    },
+    impact: {
+      en: "A complete multi-page commerce experience built with Vite and deployed on Netlify from GitHub pushes.",
+      ar: "تجربة تجارة متكاملة متعددة الصفحات مبنية بـVite ومنشورة على Netlify مباشرة من GitHub.",
+    },
+    tech: ["HTML", "JavaScript", "CSS", "Vite", "Netlify"],
+  },
+  {
+    id: "darhous-prompt",
+    slug: "darhous-prompt",
+    name: "dARHOUS PROMPT",
+    category: "AI Tools",
+    status: "Public",
+    source: "GitHub README",
+    year: "2026",
+    featured: false,
+    role: {
+      en: "Sole author.",
+      ar: "المؤلف الوحيد.",
+    },
+    description: {
+      en: "A bilingual setup prompt that turns any AI chat into a dedicated prompt-engineering workspace, with a defined first reply, working rules, and Ahmed's signature identity.",
+      ar: "أمر إعداد ثنائي اللغة يحوّل أي محادثة ذكاء اصطناعي إلى مساحة عمل مخصصة لهندسة الأوامر، مع رد أول محدد وقواعد عمل وهوية أحمد التوقيعية.",
+    },
+    impact: {
+      en: "Copy once, paste as the first message — every new conversation starts with the same disciplined prompt-engineering behavior.",
+      ar: "انسخه مرة والصقه كأول رسالة — فتبدأ كل محادثة جديدة بنفس سلوك هندسة الأوامر المنضبط.",
+    },
+    tech: ["Prompt Engineering", "Markdown"],
+    repo: "https://github.com/Darhous/PROMPT",
+  },
+  {
+    id: "digital-healthcare-lab-platform",
+    slug: "digital-healthcare-lab-platform",
+    name: "Digital Healthcare & Lab Platform",
+    category: "Consulting",
+    status: "Foundation",
+    source: "GitHub metadata",
+    year: "2026",
+    featured: false,
+    role: {
+      en: "Solution architect — discovery, domain modeling, and architecture documentation.",
+      ar: "معماري الحلول — الاستكشاف ونمذجة المجال وتوثيق المعمارية.",
+    },
+    description: {
+      en: "The architecture foundation for a scalable digital healthcare platform that starts with laboratory management: unified login, role- and branch-aware routing, and clear bounded contexts.",
+      ar: "الأساس المعماري لمنصة صحية رقمية قابلة للتوسع تبدأ بإدارة المعامل: تسجيل دخول موحد وتوجيه حسب الدور والفرع وحدود سياقات واضحة.",
+    },
+    impact: {
+      en: "A complete discovery phase — value streams, subdomain map, business-rules catalog, integration inventory, and AI use cases — closed at a clean semantic baseline, modular monolith first.",
+      ar: "مرحلة استكشاف كاملة — مسارات القيمة وخريطة المجالات الفرعية وكتالوج قواعد الأعمال وجرد التكاملات وحالات استخدام الذكاء الاصطناعي — أُغلقت عند خط أساس دلالي نظيف بنهج Modular Monolith أولًا.",
+    },
+    tech: ["Domain-Driven Design", "Modular Monolith", "Architecture Docs"],
+    repo: "https://github.com/Darhous/test-m3ml",
+  },
+  {
+    id: "career-ops-desktop",
+    slug: "career-ops-desktop",
+    name: "Career-Ops Desktop",
+    category: "Career",
+    status: "Private",
+    source: "GitHub README",
+    year: "2026",
+    featured: false,
+    private: true,
+    role: {
+      en: "Adapter — desktop GUI and Arabic instructions on top of the open-source Career-Ops pipeline.",
+      ar: "مطوّر التكييف — واجهة سطح مكتب وتعليمات عربية فوق مسار Career-Ops مفتوح المصدر.",
+    },
+    description: {
+      en: "A desktop job-search command center built on the open-source Career-Ops pipeline: evaluate offers with Claude, generate tailored CVs, scan job portals, track applications, and prepare for interviews.",
+      ar: "مركز قيادة للبحث عن وظيفة على سطح المكتب مبني على مسار Career-Ops مفتوح المصدر: تقييم العروض عبر Claude وإنشاء سير ذاتية مخصصة وفحص بوابات التوظيف وتتبع الطلبات والتحضير للمقابلات.",
+    },
+    impact: {
+      en: "Adapted for Ahmed's own Gulf job search, with an Electron GUI and Arabic instructions. The underlying pipeline is open source and credited to its original author.",
+      ar: "تم تكييفه لبحث أحمد الوظيفي في الخليج، مع واجهة Electron وتعليمات عربية. المسار الأساسي مفتوح المصدر ومنسوب إلى مؤلفه الأصلي.",
+    },
+    tech: ["Electron", "JavaScript", "Node.js", "Playwright", "Claude"],
+  },
+  {
+    id: "arabic-video-factory",
+    slug: "arabic-video-factory",
+    name: "Arabic Video Factory",
+    category: "Automation",
+    status: "Prototype",
+    source: "Owner-provided",
+    year: "2026",
+    featured: false,
+    role: {
+      en: "Sole builder — pipeline design and automation.",
+      ar: "المنفذ الوحيد — تصميم المسار والأتمتة.",
+    },
+    description: {
+      en: "A hands-off production line for Arabic short videos: idea, script, voice-over, stock footage, edit, and delivery to Telegram for approval — no manual steps in between.",
+      ar: "خط إنتاج آلي لفيديوهات عربية قصيرة: الفكرة ثم السيناريو ثم التعليق الصوتي ثم اللقطات ثم المونتاج ثم الإرسال إلى تيليجرام للموافقة — دون خطوات يدوية بينها.",
+    },
+    impact: {
+      en: "Built twice: first as a Python pipeline driven by a Google Sheets status board, then as a 23-node n8n workflow with Gemini, ElevenLabs, Pexels, Shotstack, and a Telegram approval gate.",
+      ar: "بُني مرتين: أولًا كمسار Python تديره لوحة حالات على Google Sheets، ثم كسير عمل n8n من 23 عقدة مع Gemini وElevenLabs وPexels وShotstack وبوابة موافقة عبر تيليجرام.",
+    },
+    tech: ["n8n", "Python", "Gemini", "ElevenLabs", "Google Sheets", "Telegram"],
+  },
+  {
+    id: "arabic-crossword",
+    slug: "arabic-crossword",
+    name: "Arabic Crossword",
+    category: "Web",
+    status: "Prototype",
+    source: "Owner-provided",
+    year: "2026",
+    featured: false,
+    role: {
+      en: "Designer and developer.",
+      ar: "المصمم والمطور.",
+    },
+    description: {
+      en: "An interactive Arabic crossword game in a single, dependency-free HTML file, with 500+ words and multiple play modes.",
+      ar: "لعبة كلمات متقاطعة عربية تفاعلية في ملف HTML واحد دون أي مكتبات خارجية، تضم أكثر من 500 كلمة وأوضاع لعب متعددة.",
+    },
+    impact: {
+      en: "Works fully offline and shares as one file — with a built-in dictionary drawn from administrative, legal, and security vocabulary.",
+      ar: "تعمل دون اتصال بالكامل وتُشارك كملف واحد — مع قاموس مدمج من المفردات الإدارية والقانونية والأمنية.",
+    },
+    tech: ["HTML", "JavaScript", "CSS", "Arabic RTL"],
   },
   {
     id: "portfolio",

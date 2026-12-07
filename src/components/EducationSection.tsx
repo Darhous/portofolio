@@ -18,7 +18,7 @@ export function EducationSection({ locale }: EducationSectionProps) {
           <h3>{copy.credentialsTitle}</h3>
           <ul className="timeline-list">
             {education.map((item) => (
-              <li key={`${item.school}-${item.period}`}>
+              <li key={`${item.school}-${item.period}-${item.credential.en}`}>
                 <strong>{item.school}</strong>
                 <span>{item.credential[locale]}</span>
                 <small>{item.period}</small>

@@ -130,3 +130,24 @@ of those names do not match GitHub repository slugs 1:1.
 - `Shemo-Studio`, `darhous-assessment`, `Exams_Platform`, `darhous-marketing-social-hub`, and `whatsapp-auto-poster` have no public README with feature-level detail; their portfolio descriptions are limited to what GitHub metadata and file structure actually show.
 - `elfady` has no code to describe at all.
 - Private repositories (`aurve`, `job-search`) are not described beyond their existence, per the confidentiality rule in `AGENTS.md`.
+
+## 2026-12-07 update — catalog refresh (31 → 43 projects)
+
+Ahmed asked to add every project "in the same system". Both GitHub accounts (`Darhous`, `darhous2023`) were re-listed and every repo not yet in the catalog was read (README, languages, commit count, top-level tree). Private repos are now included because the owner asked for all projects, but only with a description drawn from their own README — no repo link, no live link to internal business systems, and no client figures.
+
+| Repo | Visibility | Added as | Notes |
+|---|---|---|---|
+| `Darhous/TRADO` | Private | `trado-erp` — featured, flagship #2 | Production ERP, self-hosted VPS. No repo/live link. |
+| `Darhous/archive` | Public | `darhous-smart-archive` — featured | .NET 10 / WPF / SQLite FTS5 desktop archive. |
+| `Darhous/al-asdeqaa-erp` | Private | `al-asdeqaa-erp` — featured | Arabic-only ERP; live URL deliberately not linked (internal system). |
+| `Darhous/clunhouse-mod` | Public | `clubhouse-mod` — featured | Clubhouse room control center. |
+| `Darhous/driver-expenses-manager` | Private | `driver-expenses-manager` | Live URL not linked (login-only internal tool). |
+| `Darhous/-` | Private | `trading-shipping-ledger` | Flask ledger; no README, described from code structure. |
+| `darhous2023/asuma-store` | Public | `asuma-store` | Medusa 2 + Next.js; the `Darhous/asuma-store` repo is empty. |
+| `Darhous/aurve` | Private | `aurve-luxury-fragrance-store` | `aurve.netlify.app` did not respond on 2026-12-07, so not linked. |
+| `Darhous/PROMPT` | Public | `darhous-prompt` | |
+| `Darhous/test-m3ml` | Public | `digital-healthcare-lab-platform` | Documentation-only architecture phase. |
+| `Darhous/job-search` | Private | `career-ops-desktop` | Built on the open-source Career-Ops pipeline; credited as such. |
+| — (no repo) | — | `arabic-video-factory`, `arabic-crossword` | Owner-provided, from Ahmed's own project notes. |
+
+Still excluded: `darhous-smm-platform`, `Almasa`, `test`, `elfady`-style empty repos, and internal police/custody systems that exist only locally (security-sensitive, not portfolio material).

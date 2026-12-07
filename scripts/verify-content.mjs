@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const site = readFileSync("src/config/site.ts", "utf8");
 const footer = readFileSync("src/components/Footer.tsx", "utf8");
@@ -59,5 +59,11 @@ for (const slug of slugMatches) {
   }
 }
 
-console.log(`Verified ${slugMatches.length} project slugs are present in sitemap.xml.`);
+for (const slug of slugMatches) {
+  if (!existsSync(`public/projects/${slug}.webp`)) {
+    throw new Error(`Project cover missing: public/projects/${slug}.webp (run python scripts/generate-covers.py)`);
+  }
+}
+
+console.log(`Verified ${slugMatches.length} project slugs are present in sitemap.xml and have covers.`);
 console.log("Content identity verification passed.");
