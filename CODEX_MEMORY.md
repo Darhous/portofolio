@@ -689,3 +689,16 @@ link-through works.
   `fade-up-in` animation sometimes doesn't repaint until the first scroll.
   Computed opacity is 1 and it paints on any scroll — a pane artifact, not a
   site bug. Don't "fix" it by removing animations.
+
+## 2026-12-07 Update, Part 2 (visual pass: Arabic fonts, hero name, Bento)
+
+- Arabic fonts: El Messiri (display) + IBM Plex Sans Arabic (body), Arabic
+  subsets only, placed after Fraunces/Inter in the font stacks.
+  `:root[lang="ar"]` removes letter-spacing and loosens heading line-height.
+- Hero name uses `--gradient-name` (white to the identity colors). Still no
+  entrance animation on it.
+- Home project rows (`.feature-list`) are a Bento grid repeating every five
+  cards (4+2, then 2+2+2); phones get a full-width lead plus two-up tiles.
+  Layout only: the scroll reveal and all motion are unchanged.
+- Replay-intro button moved to the bottom on desktop (it covered the
+  language toggle).

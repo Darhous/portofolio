@@ -9,3 +9,12 @@
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
+
+/* Arabic: Fraunces and Inter have no Arabic glyphs. Arabic subsets only. */
+@import "@fontsource/el-messiri/arabic-500.css";
+@import "@fontsource/el-messiri/arabic-600.css";
+@import "@fontsource/el-messiri/arabic-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";

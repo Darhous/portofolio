@@ -11,7 +11,9 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "@fontsource/el-messiri": "^5.3.1",
     "@fontsource/fraunces": "^5.2.9",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/inter": "^5.2.8",
     "@vitejs/plugin-react": "^5.0.0",
     "framer-motion": "^12.42.2",

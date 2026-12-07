@@ -53,6 +53,7 @@
 
   /* Gradient heading + primary-action gradient */
   --gradient-heading: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  --gradient-name: linear-gradient(105deg, #ffffff 0%, #ffffff 38%, #f2b6ec 66%, #5eead4 100%);
   --gradient-cta: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
   --glow-cta: 0 4px 4px rgba(181, 1, 167, 0.25), 0 0 32px rgba(182, 0, 168, 0.35);
 
@@ -65,8 +66,8 @@
   --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "El Messiri", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   color-scheme: dark;
 }
@@ -91,6 +92,7 @@
   --surface-blur: rgba(244, 243, 239, 0.82);
 
   --gradient-heading: linear-gradient(180deg, #14181b 0%, #5b6570 100%);
+  --gradient-name: linear-gradient(105deg, #14181b 0%, #14181b 38%, #8a007f 68%, #0f766e 100%);
 
   --shadow-soft: 0 1px 0 rgba(20, 24, 27, 0.06), 0 18px 60px rgba(20, 24, 27, 0.1);
   --shadow-lift: 0 24px 80px rgba(20, 24, 27, 0.14);
@@ -3598,5 +3600,228 @@ p {
 
   .section-header {
     margin-bottom: 32px;
+  }
+}
+
+/* ---- Hero name ---------------------------------------------------------------------------- */
+
+.hero-copy h1 {
+  background-image: var(--gradient-name);
+  font-weight: 600;
+}
+
+/* ---- Arabic typography -------------------------------------------------------------------- */
+
+/* Letter-spacing breaks Arabic joining, and a line-height of 1 clips its dots and descenders. */
+:root[lang="ar"] *:not([dir="ltr"]) {
+  letter-spacing: 0 !important;
+}
+
+:root[lang="ar"] h1,
+:root[lang="ar"] h2 {
+  line-height: 1.35;
+  padding-bottom: 0.06em;
+}
+
+:root[lang="ar"] h3 {
+  line-height: 1.5;
+}
+
+/* ---- Bento project grid ------------------------------------------------------------------- */
+
+/* Repeats every five cards: [wide 4 + 2] then [2 + 2 + 2]. Layout only; the scroll reveal on
+   .feature-row is unchanged. */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-list > .feature-row {
+  grid-column: span 2;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 18px;
+  padding: 16px 16px 24px;
+}
+
+.feature-list > .feature-row .feature-row__visual {
+  order: 0;
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 11;
+}
+
+.feature-list > .feature-row .feature-row__visual img {
+  object-position: center 46%;
+}
+
+.feature-list > .feature-row .feature-row__content {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+.feature-list > .feature-row h3 {
+  font-size: 1.28rem;
+}
+
+.feature-list > .feature-row p {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.feature-list > .feature-row .feature-row__impact,
+.feature-list > .feature-row .tag-cloud {
+  display: none;
+}
+
+.feature-list > .feature-row .feature-row__actions {
+  margin-top: auto;
+  padding-top: 18px;
+  gap: 16px;
+}
+
+/* The lead card of each group: two thirds wide, image beside the text. */
+.feature-list > .feature-row:nth-of-type(5n + 1) {
+  grid-column: span 4;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 26px;
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--panel)), var(--panel) 62%);
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__visual {
+  height: 100%;
+  min-height: 320px;
+  aspect-ratio: auto;
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__content {
+  justify-content: center;
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) p {
+  -webkit-line-clamp: 5;
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) .tag-cloud {
+  display: flex;
+}
+
+.feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__actions {
+  margin-top: 0;
+}
+
+@media (max-width: 1040px) {
+  .feature-list > .feature-row {
+    grid-column: span 3;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phones: one full-width lead card, then compact two-up tiles. */
+@media (max-width: 640px) {
+  .feature-list {
+    gap: 12px;
+  }
+
+  .feature-list > .feature-row {
+    grid-column: span 3;
+    gap: 12px;
+    padding: 10px 10px 14px;
+    border-radius: 22px;
+  }
+
+  .feature-list > .feature-row .feature-row__visual {
+    aspect-ratio: 1;
+    border-radius: 16px;
+  }
+
+  .feature-list > .feature-row h3 {
+    font-size: 0.98rem;
+  }
+
+  .feature-list > .feature-row p,
+  .feature-list > .feature-row .feature-row__meta span:not(:first-child),
+  .feature-list > .feature-row .feature-row__actions > :not(:first-child) {
+    display: none;
+  }
+
+  .feature-list > .feature-row .feature-row__actions {
+    padding-top: 10px;
+    font-size: 0.8rem;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 14px 20px;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__visual {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) h3 {
+    font-size: 1.35rem;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+  }
+
+  .feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__meta span,
+  .feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__actions > * {
+    display: inline-flex;
+  }
+}
+
+.feature-list > .feature-row p.feature-row__impact {
+  display: none;
+}
+
+:root[lang="ar"] .hero-copy h1 {
+  line-height: 1.12;
+}
+
+/* Technology names are left-to-right even on the Arabic page ("C#", ".NET 10"). */
+.tag-cloud > * {
+  unicode-bidi: plaintext;
+}
+
+/* The replay button sat on top of the header's language toggle. */
+.intro-replay {
+  top: auto;
+  bottom: 22px;
+}
+
+/* Crop onto the cover's monogram: the name is already printed as the card title. */
+.feature-list > .feature-row .feature-row__visual img {
+  transform: scale(1.45);
+  transform-origin: 50% 45%;
+}
+
+@media (min-width: 641px) {
+  /* Tall lead frame: anchor higher so the printed name stays below the crop. */
+  .feature-list > .feature-row:nth-of-type(5n + 1) .feature-row__visual img {
+    transform-origin: 50% 18%;
   }
 }
